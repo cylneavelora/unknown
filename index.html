@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>WHY? — Global Questions</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#111;
+ --panel:#191919;
+ --panel2:#202020;
+ --line:#303030;
+ --white:#f5f5f1;
+ --muted:#858585;
+ --lime:#d8ff39;
+}
+
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+ padding:18px;
+}
+
+header{
+ max-width:900px;
+ margin:auto;
+ height:55px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--line);
+}
+
+.brand{
+ font-size:13px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.brand span{color:var(--lime)}
+
+.online{
+ font-size:10px;
+ letter-spacing:2px;
+ color:var(--lime);
+}
+
+.container{
+ max-width:900px;
+ margin:35px auto;
+}
+
+.hero{
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:clamp(24px,5vw,55px);
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:after{
+ content:"?";
+ position:absolute;
+ right:15px;
+ bottom:-90px;
+ font-size:290px;
+ font-weight:900;
+ color:rgba(255,255,255,.025);
+ pointer-events:none;
+}
+
+.tag{
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--muted);
+ margin-bottom:25px;
+}
+
+.question{
+ position:relative;
+ z-index:1;
+ font-size:clamp(35px,7vw,75px);
+ font-weight:950;
+ line-height:1.05;
+ letter-spacing:-2.5px;
+ overflow-wrap:anywhere;
+ transition:.25s;
+}
+
+.question span{
+ display:block;
+ color:var(--lime);
+ margin-top:10px;
+}
+
+.question.fade{
+ opacity:0;
+ transform:translateY(8px);
+}
+
+.hero-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:35px;
+ padding-top:18px;
+ border-top:1px solid var(--line);
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+.section{
+ margin-top:28px;
+}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px;
+}
+
+.section-title{
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.count{
+ color:var(--lime);
+ font-size:10px;
+}
+
+.search-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ padding:0 15px;
+ height:48px;
+ margin-bottom:13px;
+}
+
+.search-icon{
+ color:var(--lime);
+ font-size:19px;
+}
+
+.search-box input{
+ width:100%;
+ background:none;
+ border:0;
+ outline:0;
+ color:white;
+ font-size:12px;
+}
+
+.search-box input::placeholder{
+ color:#777;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+}
+
+.lang{
+ min-width:0;
+ height:65px;
+ padding:10px 13px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ color:var(--white);
+ display:flex;
+ align-items:center;
+ gap:12px;
+ cursor:pointer;
+ text-align:left;
+ transition:background .2s,border .2s;
+}
+
+.lang:hover{
+ background:var(--panel2);
+ border-color:#777;
+}
+
+.lang.active{
+ border-color:var(--lime);
+ background:#222719;
+}
+
+.flag{
+ font-size:24px;
+ flex-shrink:0;
+}
+
+.info{
+ flex:1;
+ min-width:0;
+}
+
+.name{
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.native{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+
+.check{
+ color:var(--lime);
+ font-weight:bold;
+ font-size:16px;
+ display:none;
+}
+
+.lang.active .check{display:block}
+
+.empty{
+ display:none;
+ padding:30px;
+ text-align:center;
+ border:1px dashed var(--line);
+ color:var(--muted);
+ font-size:12px;
+}
+
+footer{
+ max-width:900px;
+ margin:35px auto 10px;
+ padding-top:17px;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+@media(max-width:400px){
+ body{padding:13px}
+ .container{margin-top:23px}
+ .hero{padding:24px 19px}
+ .question{letter-spacing:-1.5px}
+ .grid{gap:7px}
+ .lang{padding:9px;height:62px;gap:8px}
+ .flag{font-size:21px}
+ .name{font-size:9px}
+ .native{font-size:9px}
+}
+
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">WHY<span>.</span> / SEARCH</div>
+ <div class="online">● GLOBAL SYSTEM</div>
+</header>
+
+<div class="container">
+
+ <section class="hero">
+  <div class="tag">01 / A QUESTION FOR YOU</div>
+
+  <h1 class="question" id="question">
+   KENAPA?
+   <span>APA YANG KAMU CARI?</span>
+  </h1>
+
+  <div class="hero-bottom">
+   <span>GLOBAL QUESTION</span>
+   <span id="currentCode">ID / IDN</span>
+  </div>
+ </section>
+
+ <section class="section">
+
+  <div class="section-head">
+   <div class="section-title">PILIH BAHASA</div>
+   <div class="count" id="count">56 LANGUAGES</div>
+  </div>
+
+  <div class="search-box">
+   <span class="search-icon">⌕</span>
+   <input
+    type="search"
+    id="search"
+    placeholder="Cari bahasa / Search language..."
+    autocomplete="off">
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty" id="empty">
+   BAHASA TIDAK DITEMUKAN
+  </div>
+
+ </section>
+
+</div>
+
+<footer>
+ <span>WHY? / GLOBAL</span>
+ <span>© 2026</span>
+</footer>
+
+<script>
+const languages=[
+["id","🇮🇩","INDONESIA","Bahasa Indonesia","KENAPA?","APA YANG KAMU CARI?","IDN"],
+["en","🇺🇸","ENGLISH","English","WHY?","WHAT ARE YOU LOOKING FOR?","ENG"],
+["ja","🇯🇵","JAPANESE","日本語","なぜ？","何を探していますか？","JPN"],
+["ko","🇰🇷","KOREAN","한국어","왜요?","무엇을 찾고 있나요?","KOR"],
+["zh","🇨🇳","CHINESE","中文","为什么？","你在寻找什么？","CHN"],
+["ar","🇸🇦","ARABIC","العربية","لماذا؟","ماذا تبحث عنه؟","ARA"],
+["es","🇪🇸","SPANISH","Español","¿POR QUÉ?","¿QUÉ ESTÁS BUSCANDO?","ESP"],
+["fr","🇫🇷","FRENCH","Français","POURQUOI ?","QUE CHERCHEZ-VOUS ?","FRA"],
+["de","🇩🇪","GERMAN","Deutsch","WARUM?","WAS SUCHST DU?","DEU"],
+["pt","🇧🇷","PORTUGUESE","Português","POR QUÊ?","O QUE VOCÊ ESTÁ PROCURANDO?","POR"],
+["ru","🇷🇺","RUSSIAN","Русский","ПОЧЕМУ?","ЧТО ТЫ ИЩЕШЬ?","RUS"],
+["hi","🇮🇳","HINDI","हिन्दी","क्यों?","आप क्या खोज रहे हैं?","HIN"],
+["it","🇮🇹","ITALIAN","Italiano","PERCHÉ?","COSA STAI CERCANDO?","ITA"],
+["tr","🇹🇷","TURKISH","Türkçe","NEDEN?","NE ARIYORSUN?","TUR"],
+["th","🇹🇭","THAI","ไทย","ทำไม?","คุณกำลังมองหาอะไร?","THA"],
+["vi","🇻🇳","VIETNAMESE","Tiếng Việt","TẠI SAO?","BẠN ĐANG TÌM KIẾM ĐIỀU GÌ?","VIE"],
+["nl","🇳🇱","DUTCH","Nederlands","WAAROM?","WAT ZOEK JE?","NLD"],
+["sv","🇸🇪","SWEDISH","Svenska","VARFÖR?","VAD LETAR DU EFTER?","SWE"],
+["no","🇳🇴","NORWEGIAN","Norsk","HVORFOR?","HVA SER DU ETTER?","NOR"],
+["da","🇩🇰","DANISH","Dansk","HVORFOR?","HVAD LEDER DU EFTER?","DAN"],
+["fi","🇫🇮","FINNISH","Suomi","MIKSI?","MITÄ ETSIT?","FIN"],
+["pl","🇵🇱","POLISH","Polski","DLACZEGO?","CZEGO SZUKASZ?","POL"],
+["uk","🇺🇦","UKRAINIAN","Українська","ЧОМУ?","ЩО ТИ ШУКАЄШ?","UKR"],
+["el","🇬🇷","GREEK","Ελληνικά","ΓΙΑΤΙ;","ΤΙ ΨΑΧΝΕΙΣ;","ELL"],
+["he","🇮🇱","HEBREW","עברית","למה?","מה אתה מחפש?","HEB"],
+["fa","🇮🇷","PERSIAN","فارسی","چرا؟","دنبال چه چیزی هستید؟","FAS"],
+["bn","🇧🇩","BENGALI","বাংলা","কেন?","আপনি কী খুঁজছেন?","BEN"],
+["ur","🇵🇰","URDU","اردو","کیوں؟","آپ کیا تلاش کر رہے ہیں؟","URD"],
+["ta","🇮🇳","TAMIL","தமிழ்","ஏன்?","நீங்கள் எதைத் தேடுகிறீர்கள்?","TAM"],
+["te","🇮🇳","TELUGU","తెలుగు","ఎందుకు?","మీరు దేని కోసం వెతుకుతున్నారు?","TEL"],
+["ms","🇲🇾","MALAY","Bahasa Melayu","KENAPA?","APA YANG ANDA CARI?","MSA"],
+["tl","🇵🇭","FILIPINO","Filipino","BAKIT?","ANO ANG HINAHANAP MO?","FIL"],
+["sw","🇹🇿","SWAHILI","Kiswahili","KWA NINI?","UNATAFUTA NINI?","SWA"],
+["af","🇿🇦","AFRIKAANS","Afrikaans","HOEKOM?","WAARNA SOEK JY?","AFR"],
+["zu","🇿🇦","ZULU","isiZulu","KUNGANI?","UFUNANI?","ZUL"],
+["am","🇪🇹","AMHARIC","አማርኛ","ለምን?","ምን እየፈለጉ ነው?","AMH"],
+["ro","🇷🇴","ROMANIAN","Română","DE CE?","CE CAUȚI?","RON"],
+["hu","🇭🇺","HUNGARIAN","Magyar","MIÉRT?","MIT KERESEL?","HUN"],
+["cs","🇨🇿","CZECH","Čeština","PROČ?","CO HLEDÁŠ?","CES"],
+["sk","🇸🇰","SLOVAK","Slovenčina","PREČO?","ČO HĽADÁŠ?","SLK"],
+["bg","🇧🇬","BULGARIAN","Български","ЗАЩО?","КАКВО ТЪРСИШ?","BUL"],
+["sr","🇷🇸","SERBIAN","Српски","ЗАШТО?","ШТА ТРАЖИШ?","SRP"],
+["hr","🇭🇷","CROATIAN","Hrvatski","ZAŠTO?","ŠTO TRAŽIŠ?","HRV"],
+["sl","🇸🇮","SLOVENIAN","Slovenščina","ZAKAJ?","KAJ IŠČEŠ?","SLV"],
+["lt","🇱🇹","LITHUANIAN","Lietuvių","KODĖL?","KO IEŠKAI?","LIT"],
+["lv","🇱🇻","LATVIAN","Latviešu","KĀPĒC?","KO TU MEKLĒ?","LAV"],
+["et","🇪🇪","ESTONIAN","Eesti","MIKS?","MIDA SA OTSID?","EST"],
+["is","🇮🇸","ICELANDIC","Íslenska","AF HVERJU?","AÐ HVERJU ERTU AÐ LEITA?","ISL"],
+["ga","🇮🇪","IRISH","Gaeilge","CÉN FÁTH?","CAD ATÁ UAIT A FHÁIL?","GLE"],
+["cy","🏴","WELSH","Cymraeg","PAM?","BETH YDYCH CHI'N CHWILIO AMDANO?","CYM"],
+["eu","🇪🇸","BASQUE","Euskara","ZERGATIK?","ZEREN BILA ZABILTZA?","EUS"],
+["ca","🇪🇸","CATALAN","Català","PER QUÈ?","QUÈ ESTÀS BUSCANT?","CAT"],
+["gl","🇪🇸","GALICIAN","Galego","POR QUE?","QUE ESTÁS BUSCANDO?","GLG"],
+["mk","🇲🇰","MACEDONIAN","Македонски","ЗОШТО?","ШТО БАРАШ?","MKD"],
+["sq","🇦🇱","ALBANIAN","Shqip","PSE?","ÇFARË PO KËRKON?","SQI"],
+["bs","🇧🇦","BOSNIAN","Bosanski","ZAŠTO?","ŠTA TRAŽIŠ?","BOS"]
+];
+
+const grid=document.getElementById("grid");
+const question=document.getElementById("question");
+const search=document.getElementById("search");
+const count=document.getElementById("count");
+const empty=document.getElementById("empty");
+
+let current="id";
+
+function render(filter=""){
+ grid.innerHTML="";
+
+ const results=languages.filter(l=>
+  l[2].toLowerCase().includes(filter) ||
+  l[3].toLowerCase().includes(filter) ||
+  l[0].toLowerCase().includes(filter)
+ );
+
+ count.textContent=results.length+" / "+languages.length+" LANGUAGES";
+ empty.style.display=results.length?"none":"block";
+
+ results.forEach(lang=>{
+  const button=document.createElement("button");
+  button.className="lang"+(current===lang[0]?" active":"");
+
+  const flag=document.createElement("span");
+  flag.className="flag";
+  flag.textContent=lang[1];
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=lang[2];
+
+  const native=document.createElement("div");
+  native.className="native";
+  native.textContent=lang[3];
+
+  info.append(name,native);
+
+  const check=document.createElement("span");
+  check.className="check";
+  check.textContent="✓";
+
+  button.append(flag,info,check);
+
+  button.addEventListener("click",()=>{
+   if(current===lang[0])return;
+   current=lang[0];
+   change(lang);
+   render(search.value.toLowerCase().trim());
+  });
+
+  grid.appendChild(button);
+ });
+}
+
+function change(lang){
+ question.classList.add("fade");
+
+ setTimeout(()=>{
+  question.replaceChildren();
+
+  const first=document.createElement("span");
+  first.textContent=lang[4];
+
+  const second=document.createElement("span");
+  second.textContent=lang[5];
+
+  question.append(first,second);
+  question.classList.remove("fade");
+
+  document.documentElement.lang=lang[0];
+  document.getElementById("currentCode").textContent=
+   lang[0].toUpperCase()+" / "+lang[6];
+ },180);
+}
+
+search.addEventListener("input",()=>{
+ render(search.value.toLowerCase().trim());
+});
+
+// Deteksi bahasa perangkat
+const deviceLang=navigator.language.split("-")[0];
+const detected=languages.find(l=>l[0]===deviceLang);
+const initial=detected||languages[0];
+
+current=initial[0];
+render();
+change(initial);
+</script>
+
+</body>
+  </html>
